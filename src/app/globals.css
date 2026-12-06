@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-white: #ffffff;
+  --color-ivory: #fffdfd;
+  --color-blush-50: #fff8fa;
+  --color-blush-100: #fff0f4;
+  --color-blush-200: #ffe1ea;
+  --color-blush-300: #fac6d7;
+  --color-blush-400: #f29ab7;
+  --color-rose-500: #de6e95;
+  --color-rose-600: #c74b76;
+  --color-rose-700: #a8335c;
+  --color-rose-800: #852245;
+  --color-rose-900: #5c1630;
+  --color-rose-950: #420f22;
+
+  --color-gold-100: #fbf3db;
+  --color-gold-200: #f5e2ad;
+  --color-gold-300: #ebd082;
+  --color-gold-400: #dfb74d;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b89122;
+  --color-gold-700: #937015;
+  --color-gold-800: #72550d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fffdfd;
+    color: #5c1630;
+  }
+
+  body {
+    background-color: #fffdfd;
+    color: #5c1630;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #ffe1ea;
+    color: #5c1630;
+  }
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #c99d2c 0%, #edd07b 45%, #d4af37 75%, #b5891d 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #a67c16 0%, #dfc065 48%, #b3861b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 30px -12px rgba(199, 75, 118, 0.16), 0 0 0 1px rgba(245, 226, 173, 0.35) inset;
+}
+
+.blush-glass {
+  background: rgba(255, 250, 252, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.luxury-card-shadow {
+  box-shadow: 0 12px 36px -14px rgba(199, 75, 118, 0.14), 0 4px 12px -6px rgba(212, 175, 55, 0.18);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer-btn {
+  background: linear-gradient(110deg, #b88b1e 0%, #e7c86b 35%, #f7e6b2 50%, #d4af37 65%, #b3851a 100%);
+  background-size: 220% auto;
+  transition: background-position 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gold-shimmer-btn:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.48);
+}
+
+/* Custom subtle pink-gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff5f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f29ab7, #d4af37);
+  border-radius: 9999px;
+}
